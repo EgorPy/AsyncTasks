@@ -3,11 +3,8 @@ import asyncio
 
 
 async def aiohttp_fetch(session, url):
-    try:
-        async with session.get(url) as response:
-            print(url, response.status)
-    except aiohttp.client_exceptions.ClientConnectorCertificateError:
-        print(f"Не достучались до {url}")
+    async with session.get(url) as response:
+        print(url, response.status)
 
 
 async def main():
